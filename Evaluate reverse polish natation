@@ -1,0 +1,32 @@
+public class Solution {
+    public int EvalRPN(string[] tokens) {
+        Stack<int>stack = new Stack<int>();
+
+        foreach(string x in tokens){
+            if(int.TryParse(x , out int number)){
+            stack.Push(number);
+            }
+            else{
+                int b = stack.Pop();
+                int a = stack.Pop();
+                int result =0;
+            
+
+           if(x == "+"){
+                result = a + b;
+              }
+           else if(x == "-"){
+                result = a - b;
+            }
+              else if(x == "*"){
+               result = a * b;
+            }
+            else if(x == "/"){
+               result = a / b;
+            }
+            stack.Push(result);
+            }
+        }
+        return stack.Pop();
+    }
+}
